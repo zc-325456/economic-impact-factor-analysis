@@ -1,0 +1,169 @@
+ # 数据源配置
+ 
+ # 国家范围（ISO 3位代码）
+ countries:
+   include_all: true              # true = 所有国家
+   exclude: ["PSE", "WLD", "EAS", "ECS", "LCN", "MEA", "NAC", "SAS", "SSF"]  # 区域汇总代码
+ 
+ # 年份范围
+ year_start: 1990
+ year_end: 2023
+ 
+ # ============================================
+ # 数据源定义
+ # ============================================
+ 
+ world_bank:
+   label: "World Development Indicators"
+   source_type: "api"
+   api: "wbdata"
+   variables:
+     # 经济增长
+     NY.GDP.MKTP.KD.ZG:  "gdp_growth"
+     NY.GDP.PCAP.KD:      "gdp_per_capita"
+     # 物质资本
+     NE.GDI.FTOT.ZS:      "gcf_gdp"
+     # 人力资本
+     SE.PRM.ENRR:         "primary_enrollment"
+     SE.SEC.ENRR:         "secondary_enrollment"
+     SP.DYN.LE00.IN:      "life_expectancy"
+     # 技术进步
+     GB.XPD.RSDV.GD.ZS:   "rnd_gdp"
+     IP.PAT.RESD:         "patents"
+     # 开放程度
+     NE.TRD.GNFS.ZS:      "trade_gdp"
+     BX.KLT.DINV.WD.GD.ZS: "fdi_inflow"
+     TM.TAX.MRCH.SM.FN.ZS: "tariff_rate"
+     # 人口结构
+     SP.POP.GROW:         "pop_growth"
+     SP.POP.DPND:         "dependency_ratio"
+     SP.URB.TOTL.IN.ZS:   "urban_pop"
+     SL.TLF.TOTL.IN:      "labor_force"
+     # 金融深化
+     FS.AST.PRVT.GD.ZS:   "credit_private"
+     CM.MKT.LCAP.GD.ZS:   "market_cap"
+     FM.LBL.BMNY.GD.ZS:   "broad_money"
+     # 宏观政策
+     FP.CPI.TOTL.ZG:      "inflation"
+     NE.CON.GOVT.ZS:      "gov_spending"
+     GC.TAX.TOTL.GD.ZS:   "tax_revenue"
+     # 地理与资源
+     NY.GDP.NATR.RT.ZS:   "nat_resources"
+     AG.LND.TOTL.K2:      "land_area"
+     # 基础设施代理
+     EG.ELC.ACCS.ZS:      "elec_access"
+     IT.NET.USER.ZS:      "internet_users"
+ 
+ wgi:
+   label: "Worldwide Governance Indicators"
+   source_type: "api"
+   api: "wbdata"
+   variables:
+     PV.EST:    "pol_stability"
+     GE.EST:    "gov_effectiveness"
+     RQ.EST:    "reg_quality"
+     RL.EST:    "rule_of_law"
+     CC.EST:    "control_corruption"
+     VA.EST:    "voice_account"
+ 
+ penn_world_table:
+   label: "Penn World Table 10.0"
+   source_type: "csv_download"
+   url: "https://dataverse.nl/api/access/datafile/354025"
+   skip_rows: 0
+   rename_map:
+     countrycode: "country_code"
+     country: "country_name"
+     year: "year"
+     rgdpna: "rgdp_na"
+     rgdpe: "rgdp_e"
+     avh: "avg_hours"
+     emp: "employment"
+     cn: "capital_stock"
+     ck: "capital_services"
+     rtfpna: "rtfp"
+     rwtfpna: "rtfp_welfare"
+     hc: "hc_index"
+     labsh: "labor_share"
+     irr: "irr_rate"
+     delta: "depreciation"
+     pl_con: "price_level_consumption"
+     pl_da: "price_level_capital"
+     pl_gdpo: "price_level_gdp"
+     csh_c: "consumption_share"
+     csh_i: "investment_share"
+     csh_g: "gov_share"
+     csh_m: "import_share"
+     csh_r: "export_share"
+     pl_i: "price_level_investment"
+ 
+ un_population:
+   label: "UN World Population Prospects"
+   source_type: "csv_download"
+   url: "https://population.un.org/wpp/Download/Files/1_Indicators%20(Standard)/CSV/WPP2024_General.csv"
+   skip_rows: 0
+   rename_map:
+     ISO3_code: "country_code"
+     Location: "country_name"
+     Time: "year"
+     PopTotal: "pop_total"
+     PopMale: "pop_male"
+     PopFemale: "pop_female"
+     PopDensity: "pop_density"
+     MedianAge: "median_age"
+     Fertility: "fertility_rate"
+     MortalityInf: "infant_mortality"
+     MortalityU5: "under5_mortality"
+     PopGrowth: "pop_growth_rate"
+     GrowthRate: "growth_rate_pct"
+     DepRatio: "dependency_ratio_un"
+     DepRatioOld: "old_dependency_ratio"
+     DepRatioYoung: "young_dependency_ratio"
+     LEx: "life_expectancy_un"
+     LExMale: "life_expectancy_male"
+     LExFemale: "life_expectancy_female"
+ 
+ fraser_institute:
+   label: "Fraser Institute Economic Freedom"
+   source_type: "csv_download"
+   url: "https://www.fraserinstitute.org/sites/default/files/economic-freedom-dataset-2025.csv"
+   skip_rows: 0
+   rename_map:
+     ISO_Code: "country_code"
+     Countries: "country_name"
+     Year: "year"
+     EF_index: "econ_freedom"
+     Area_1: "ef_size_gov"
+     Area_2: "ef_legal_system"
+     Area_3: "ef_sound_money"
+     Area_4: "ef_trade_freedom"
+     Area_5: "ef_regulation"
+ 
+ imf:
+   label: "IMF International Financial Statistics"
+   source_type: "csv_download"
+   url: "https://www.imf.org/-/media/Files/Data/IFS/IFS.ashx"
+   skip_rows: 0
+   rename_map: {}
+   # 注意: IMF IFS 数据可能需要手动下载或使用 API 密钥
+   # 此处设置为占位，后续可切换至 pandas-datareader 方式
+ 
+ # 数据合并配置
+ merge:
+   join_keys: ["country_code", "year"]
+   join_type: "outer"
+   # 变量冲突时优先级: 0=最高
+   priority:
+     world_bank: 1
+     penn_world_table: 1
+     wgi: 2
+     un_population: 3
+     fraser_institute: 2
+     imf: 1
+ 
+ # 数据质量
+ quality:
+   max_missing_ratio: 0.80      # 超过此缺失率的变量自动丢弃
+   outlier_zscore: 3.5           # Z-score 阈值
+   growth_min: -50               # GDP 增长率合理下限
+   growth_max: 50                # GDP 增长率合理上限
